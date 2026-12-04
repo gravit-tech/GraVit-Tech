@@ -1,0 +1,135 @@
+/* ==========================================================
+   NATAL.CSS – toques de Natal da GraVit Tech
+   Só funciona quando o natal.js ativa a classe "natal" no <html>.
+   Para remover: apague este arquivo, o natal.js, a imagem
+   img/logo-gravit-banner-natal.jpg e as 2 linhas que chamam
+   os dois nos arquivos .html.
+   ========================================================== */
+:root {
+  --natal-verde: #1b6b3a;
+  --natal-gorro: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 30'%3E%3Cpath d='M6 24C8 10 18 4 30 5c-3 5-2 11 6 19z' fill='%23d62828'/%3E%3Crect x='3' y='22' width='36' height='7' rx='3.5' fill='%23fff' stroke='%23d9d9d9' stroke-width='.6'/%3E%3Ccircle cx='31' cy='5' r='4' fill='%23fff' stroke='%23d9d9d9' stroke-width='.6'/%3E%3C/svg%3E");
+}
+
+@media (prefers-color-scheme: dark) {
+  :root { --natal-verde: #5fd08a; }
+}
+
+/* ---------- Faixa de boas festas ---------- */
+.natal-faixa {
+  padding: 0.55rem 1rem;
+  text-align: center;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: linear-gradient(90deg, #8d0f1a, #b3121f 50%, #14532d);
+}
+
+.natal-faixa p {
+  margin: 0;
+}
+
+/* ---------- Pisca-pisca embaixo do cabeçalho ---------- */
+.natal-luzes {
+  position: relative;
+  height: 22px;
+  background: linear-gradient(#4a4a4a, #4a4a4a) 0 2px / 100% 2px no-repeat;
+}
+
+.natal-luzes::before,
+.natal-luzes::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-repeat: repeat-x;
+  background-size: 72px 22px;
+  animation: natal-pisca 1.8s ease-in-out infinite;
+}
+
+.natal-luzes::before {
+  background-image:
+    radial-gradient(circle at 12px 14px, #e63946 0 5px, transparent 6px),
+    radial-gradient(circle at 36px 14px, #ffd166 0 5px, transparent 6px),
+    radial-gradient(circle at 60px 14px, #2a9d4f 0 5px, transparent 6px);
+}
+
+.natal-luzes::after {
+  background-position: 24px 0;
+  background-image:
+    radial-gradient(circle at 12px 14px, #4cc9f0 0 5px, transparent 6px),
+    radial-gradient(circle at 36px 14px, #ff8fab 0 5px, transparent 6px);
+  animation-delay: 0.9s;
+}
+
+@keyframes natal-pisca {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+/* ---------- Gorro de Papai Noel nos logos (cabeçalho e rodapé) ---------- */
+html.natal .logo,
+html.natal .rodape-marca {
+  position: relative;
+}
+
+html.natal .logo::before,
+html.natal .rodape-marca::before {
+  content: "";
+  position: absolute;
+  top: -0.75rem;
+  left: -0.45rem;
+  z-index: 2;
+  width: 1.7rem;
+  height: 1.3rem;
+  transform: rotate(-14deg);
+  pointer-events: none;
+  background: var(--natal-gorro) center / contain no-repeat;
+}
+
+/* ---------- Gorro de Papai Noel nas fotos redondas (Sobre) ---------- */
+.natal-foto {
+  position: relative;
+  display: block;
+  width: fit-content;
+  margin: 0.9rem auto 1rem;
+}
+
+.natal-foto .foto-pessoa {
+  display: block;
+  margin: 0;
+}
+
+.natal-foto::before {
+  content: "";
+  position: absolute;
+  top: -10.5%;
+  left: 3%;
+  z-index: 3;
+  width: 46%;
+  aspect-ratio: 40 / 30;
+  transform: rotate(-30deg);
+  transform-origin: 50% 85%;
+  pointer-events: none;
+  background: var(--natal-gorro) center / contain no-repeat;
+}
+
+/* ---------- Mensagem no rodapé ---------- */
+.natal-rodape {
+  margin-top: 1rem;
+  margin-bottom: 0;
+  text-align: center;
+  font-weight: 700;
+  color: var(--natal-verde);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .natal-luzes::before,
+  .natal-luzes::after {
+    animation: none;
+  }
+}
+
+@media print {
+  .natal-luzes {
+    display: none;
+  }
+}
