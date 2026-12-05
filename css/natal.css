@@ -1,3 +1,4 @@
+/* ARQUIVO COMENTADO PARA ESTUDO: os comentários explicam cada regra e cada propriedade e não afetam o site. */
 /* ==========================================================
    NATAL.CSS – toques de Natal da GraVit Tech
    Só funciona quando o natal.js ativa a classe "natal" no <html>.
@@ -5,131 +6,131 @@
    img/logo-gravit-banner-natal.jpg e as 2 linhas que chamam
    os dois nos arquivos .html.
    ========================================================== */
+/* VARIÁVEIS CSS: defina aqui cores e medidas uma vez e use com var(--nome). Mudou o valor, muda o site todo. */
 :root {
-  --natal-verde: #1b6b3a;
-  --natal-gorro: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 30'%3E%3Cpath d='M6 24C8 10 18 4 30 5c-3 5-2 11 6 19z' fill='%23d62828'/%3E%3Crect x='3' y='22' width='36' height='7' rx='3.5' fill='%23fff' stroke='%23d9d9d9' stroke-width='.6'/%3E%3Ccircle cx='31' cy='5' r='4' fill='%23fff' stroke='%23d9d9d9' stroke-width='.6'/%3E%3C/svg%3E");
+  --natal-verde: #1b6b3a;  /* variável CSS: verde do tema de Natal */
+  --natal-gorro: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 30'%3E%3Cpath d='M6 24C8 10 18 4 30 5c-3 5-2 11 6 19z' fill='%23d62828'/%3E%3Crect x='3' y='22' width='36' height='7' rx='3.5' fill='%23fff' stroke='%23d9d9d9' stroke-width='.6'/%3E%3Ccircle cx='31' cy='5' r='4' fill='%23fff' stroke='%23d9d9d9' stroke-width='.6'/%3E%3C/svg%3E");  /* variável CSS: imagem SVG do gorro de Papai Noel */
 }
 
+/* Se o aparelho do visitante está no modo escuro, estas variáveis substituem as de cima. */
 @media (prefers-color-scheme: dark) {
+  /* VARIÁVEIS CSS: defina aqui cores e medidas uma vez e use com var(--nome). Mudou o valor, muda o site todo. */
   :root { --natal-verde: #5fd08a; }
 }
 
 /* ---------- Faixa de boas festas ---------- */
+/* Faixa de boas festas no topo (criada pelo natal.js). */
 .natal-faixa {
-  padding: 0.55rem 1rem;
-  text-align: center;
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: #ffffff;
-  background: linear-gradient(90deg, #8d0f1a, #b3121f 50%, #14532d);
+  padding: 0.55rem 1rem;  /* espaço INTERNO (entre a borda e o conteúdo) */
+  text-align: center;  /* alinhamento do texto (center) */
+  font-size: 0.95rem;  /* tamanho da letra */
+  font-weight: 600;  /* espessura da letra (700 = negrito) */
+  color: #ffffff;  /* cor do texto */
+  background: linear-gradient(90deg, #8d0f1a, #b3121f 50%, #14532d);  /* fundo (cor, degradê ou imagem) */
 }
 
+/* Texto da faixa. */
 .natal-faixa p {
-  margin: 0;
+  margin: 0;  /* espaço EXTERNO ao redor do elemento */
 }
 
 /* ---------- Pisca-pisca embaixo do cabeçalho ---------- */
+/* Faixa do pisca-pisca: o fio é um degradê de 2px de altura. */
 .natal-luzes {
-  position: relative;
-  height: 22px;
-  background: linear-gradient(#4a4a4a, #4a4a4a) 0 2px / 100% 2px no-repeat;
+  position: relative;  /* serve de referência para filhos com position: absolute */
+  height: 22px;  /* altura */
+  background: linear-gradient(#4a4a4a, #4a4a4a) 0 2px / 100% 2px no-repeat;  /* fundo (cor, degradê ou imagem) */
 }
 
+/* Duas camadas de lâmpadas que piscam em momentos diferentes. */
 .natal-luzes::before,
 .natal-luzes::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-repeat: repeat-x;
-  background-size: 72px 22px;
-  animation: natal-pisca 1.8s ease-in-out infinite;
+  content: "";  /* texto ou símbolo gerado pelo CSS (usado com ::before/::after) */
+  position: absolute;  /* posiciona em relação ao pai que tem position (usa top/left...) */
+  inset: 0;  /* top/right/bottom/left de uma vez (0 = cobre tudo) */
+  background-repeat: repeat-x;  /* repetição da imagem de fundo */
+  background-size: 72px 22px;  /* tamanho da imagem de fundo */
+  animation: natal-pisca 1.8s ease-in-out infinite;  /* aplica uma animação definida em @keyframes */
 }
 
+/* Camada 1: lâmpadas vermelha, amarela e verde (radial-gradient desenha cada bolinha). */
 .natal-luzes::before {
-  background-image:
+  background-image:  /* imagem ou degradê de fundo */
     radial-gradient(circle at 12px 14px, #e63946 0 5px, transparent 6px),
     radial-gradient(circle at 36px 14px, #ffd166 0 5px, transparent 6px),
     radial-gradient(circle at 60px 14px, #2a9d4f 0 5px, transparent 6px);
 }
 
+/* Camada 2: lâmpadas azul e rosa, deslocadas e piscando com atraso. */
 .natal-luzes::after {
-  background-position: 24px 0;
-  background-image:
+  background-position: 24px 0;  /* posição da imagem de fundo */
+  background-image:  /* imagem ou degradê de fundo */
     radial-gradient(circle at 12px 14px, #4cc9f0 0 5px, transparent 6px),
     radial-gradient(circle at 36px 14px, #ff8fab 0 5px, transparent 6px);
-  animation-delay: 0.9s;
+  animation-delay: 0.9s;  /* espera antes de começar a animação */
 }
 
+/* ANIMAÇÃO: define como a opacidade muda ao longo do tempo (0% a 100%). */
 @keyframes natal-pisca {
+  /* No início e no fim de cada ciclo: lâmpada totalmente acesa. */
   0%, 100% { opacity: 1; }
+  /* No meio do ciclo: lâmpada quase apagada (é isso que faz piscar). */
   50% { opacity: 0.25; }
 }
 
-/* ---------- Gorro de Papai Noel nos logos (cabeçalho e rodapé) ---------- */
-html.natal .logo,
-html.natal .rodape-marca {
-  position: relative;
-}
-
-html.natal .logo::before,
-html.natal .rodape-marca::before {
-  content: "";
-  position: absolute;
-  top: -0.75rem;
-  left: -0.45rem;
-  z-index: 2;
-  width: 1.7rem;
-  height: 1.3rem;
-  transform: rotate(-14deg);
-  pointer-events: none;
-  background: var(--natal-gorro) center / contain no-repeat;
-}
-
 /* ---------- Gorro de Papai Noel nas fotos redondas (Sobre) ---------- */
+/* Caixa criada pelo natal.js ao redor das fotos redondas, para posicionar o gorro. */
 .natal-foto {
-  position: relative;
-  display: block;
-  width: fit-content;
-  margin: 0.9rem auto 1rem;
+  position: relative;  /* serve de referência para filhos com position: absolute */
+  display: block;  /* ocupa a linha inteira */
+  width: fit-content;  /* largura */
+  margin: 0.9rem auto 1rem;  /* espaço EXTERNO ao redor do elemento */
 }
 
+/* A foto dentro da caixa (sem margem própria). */
 .natal-foto .foto-pessoa {
-  display: block;
-  margin: 0;
+  display: block;  /* ocupa a linha inteira */
+  margin: 0;  /* espaço EXTERNO ao redor do elemento */
 }
 
+/* Gorro sobre a foto. As medidas em % acompanham o tamanho da foto. */
 .natal-foto::before {
-  content: "";
-  position: absolute;
-  top: -10.5%;
-  left: 3%;
-  z-index: 3;
-  width: 46%;
-  aspect-ratio: 40 / 30;
-  transform: rotate(-30deg);
-  transform-origin: 50% 85%;
-  pointer-events: none;
-  background: var(--natal-gorro) center / contain no-repeat;
+  content: "";  /* texto ou símbolo gerado pelo CSS (usado com ::before/::after) */
+  position: absolute;  /* posiciona em relação ao pai que tem position (usa top/left...) */
+  top: -10.5%;  /* distância do topo (usa position) */
+  left: 3%;  /* distância da esquerda (usa position) */
+  z-index: 3;  /* ordem de empilhamento (maior = fica por cima) */
+  width: 46%;  /* largura */
+  aspect-ratio: 40 / 30;  /* proporção largura/altura */
+  transform: rotate(-30deg);  /* move, gira ou escala o elemento */
+  transform-origin: 50% 85%;  /* ponto de referência da rotação */
+  pointer-events: none;  /* none = o elemento não recebe cliques (o clique "atravessa") */
+  background: var(--natal-gorro) center / contain no-repeat;  /* fundo (cor, degradê ou imagem) */
 }
 
 /* ---------- Mensagem no rodapé ---------- */
+/* Mensagem de Natal no rodapé. */
 .natal-rodape {
-  margin-top: 1rem;
-  margin-bottom: 0;
-  text-align: center;
-  font-weight: 700;
-  color: var(--natal-verde);
+  margin-top: 1rem;  /* espaço externo em cima */
+  margin-bottom: 0;  /* espaço externo embaixo */
+  text-align: center;  /* alinhamento do texto (center) */
+  font-weight: 700;  /* espessura da letra (700 = negrito) */
+  color: var(--natal-verde);  /* cor do texto */
 }
 
+/* Para quem pediu "reduzir movimento" no aparelho: desliga animações. */
 @media (prefers-reduced-motion: reduce) {
+  /* Duas camadas de lâmpadas que piscam em momentos diferentes. */
   .natal-luzes::before,
   .natal-luzes::after {
-    animation: none;
+    animation: none;  /* aplica uma animação definida em @keyframes */
   }
 }
 
+/* Ao imprimir a página: esconde as luzes. */
 @media print {
+  /* Faixa do pisca-pisca: o fio é um degradê de 2px de altura. */
   .natal-luzes {
-    display: none;
+    display: none;  /* esconde o elemento */
   }
 }
