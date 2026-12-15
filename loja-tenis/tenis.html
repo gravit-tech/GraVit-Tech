@@ -11,6 +11,8 @@
   <link rel="stylesheet" href="styletenis.css">
 </head>
 <body>
+  <div class="loader" id="loader"><div class="loader-in"><span class="brand-mark">P</span><b id="loaderNum">0</b></div></div>
+  <div class="progress" id="progress"></div>
   <header class="topbar">
     <a class="brand" href="#" aria-label="PassoCerto início"><span class="brand-mark">P</span> passo<span>certo</span></a>
     <nav class="desktop-nav">
@@ -23,9 +25,10 @@
 
   <main>
     <section class="hero">
+      <div class="hero-bg-text" aria-hidden="true">PASSO</div>
       <div class="hero-copy">
         <div class="eyebrow"><span class="pulse"></span> ESCOLHAS INTELIGENTES, PASSOS MELHORES</div>
-        <h1>Seu próximo tênis.<br><em>Sem pagar mais.</em></h1>
+        <h1><span class="ln"><span>Seu próximo tênis.</span></span><span class="ln"><em><span>Sem pagar mais.</span></em></span></h1>
         <p>Descubra modelos de marcas que você gosta, compare opções e encontre um bom preço para cada ocasião.</p>
         <a class="primary-btn" href="#categorias">Explorar categorias <span>→</span></a>
         <div class="hero-note"><span>✓</span> Você compra diretamente na loja vendedora</div>
@@ -34,8 +37,16 @@
         <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
         <div class="hero-tag tag-top">ESTILO + CONFORTO</div>
         <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1000&q=85" alt="Tênis esportivo vermelho">
-        <div class="hero-tag tag-bottom"><strong>01</strong> encontre seu par</div>
+        <div class="hero-tag tag-bottom"><strong>01</strong> <span id="heroName">encontre seu par</span></div>
       </div>
+    </section>
+
+    <div class="marquee-wrap" aria-hidden="true"><div class="marquee"><div class="marquee-track" id="mq"></div></div></div>
+
+    <section class="stats section-wrap">
+      <div class="stat"><b data-stat="models">0</b><span>modelos no catálogo</span></div>
+      <div class="stat"><b data-stat="brands">0</b><span>marcas para comparar</span></div>
+      <div class="stat"><b data-stat="cats">0</b><span>categorias de estilo</span></div>
     </section>
 
     <section class="category-section section-wrap" id="categorias">
@@ -80,6 +91,14 @@
       </div>
     </section>
   </main>
+
+  <section class="giant" aria-label="PassoCerto">
+    <img class="float-shoe" style="left:8%;top:22%" src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=400&q=70" alt="">
+    <img class="float-shoe" style="right:9%;top:8%" src="https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=400&q=70" alt="">
+    <h2>PASSOCERTO</h2>
+    <p>Encontre seu próximo passo.</p>
+    <a class="primary-btn" href="#ofertas">Ver ofertas <span>↑</span></a>
+  </section>
 
   <footer><a class="brand" href="#"><span class="brand-mark">P</span> passo<span>certo</span></a><p>Encontre seu próximo passo.</p><small>© 2026 PassoCerto. Preços sujeitos a alteração nas lojas.</small></footer>
 

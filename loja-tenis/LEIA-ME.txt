@@ -3,11 +3,11 @@
 ## Como abrir
 1. Extraia o ZIP.
 2. Abra a pasta `tenis_em_oferta`.
-3. Clique duas vezes em `index.html` ou abra a pasta pelo VS Code e use Live Server.
+3. Clique duas vezes em `tenis.html` ou abra a pasta pelo VS Code e use Live Server.
 
 ## Arquivos
-- `index.html`: estrutura do site.
-- `style.css`: aparência e responsividade.
+- `tenis.html`: estrutura do site.
+- `styletenis.css`: aparência e responsividade.
 - `script.js`: catálogo, busca, filtros, ordenação e modal de detalhes.
 
 ## Antes de publicar
