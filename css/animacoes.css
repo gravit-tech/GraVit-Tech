@@ -1,0 +1,801 @@
+/* ==========================================================
+   ANIMACOES.CSS | animações de rolagem da GraVit Tech
+   Só funciona quando a classe "anim" está no <html>. Ela é ligada
+   por um pequeno script no <head> de cada página, e SOMENTE se o
+   visitante não pediu "reduzir movimento". Sem JavaScript, ou com
+   movimento reduzido, o site aparece normal e completo.
+   Consulta de tela das cenas grandes (a mesma está no animacoes.js):
+   (min-width: 56rem) and (min-height: 560px)
+   ========================================================== */
+
+/* ---------- Cabeçalho que some ao rolar para baixo e volta ao rolar para cima ---------- */
+html {
+  scroll-padding-top: 5.5rem; /* links de âncora não ficam escondidos atrás do cabeçalho */
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  transition: transform 0.35s ease;
+}
+
+.site-header.oculto {
+  transform: translateY(-100%);
+}
+
+/* ---------- Palavras que sobem de dentro de uma máscara ---------- */
+.palavra {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+.palavra-i {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* Antes do script dividir os títulos em palavras, eles ficam invisíveis (evita "piscar") */
+.anim main h1:not(.dividido),
+.anim main h2:not(.dividido):not(.sr-only) {
+  visibility: hidden;
+}
+
+/* Páginas legais: sem animação nos títulos */
+.anim main .texto-legal h2:not(.dividido):not(.sr-only) {
+  visibility: visible;
+}
+
+/* Elementos do topo das páginas internas entram depois do título */
+.anim .topo-pagina .lead,
+.anim .topo-pagina .tag,
+.anim .topo-pagina .migalhas,
+.anim .hero-texto .lead,
+.anim .hero-texto .acoes,
+.anim .hero-texto .prova {
+  opacity: 0;
+}
+
+/* ---------- Peças das cenas: escondidas fora do modo animado ---------- */
+.seta-voadora,
+.cena-painel,
+.cena-frase {
+  display: none;
+}
+
+/* ---------- Cartas de serviço: aparência (vale também sem animação) ---------- */
+.pilha {
+  background: var(--surface);
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.pilha-intro {
+  max-width: 40rem;
+  margin-bottom: 2rem;
+}
+
+.pilha-intro p {
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+.pilha-cartas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.carta {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 1.75rem;
+  border-radius: 8px;
+  color: #0B0D17;
+}
+
+.carta h3 {
+  font-size: 1.4rem;
+  margin-bottom: 0.6rem;
+}
+
+.carta p {
+  margin: 0 0 1.25rem;
+  color: inherit;
+}
+
+.carta .saiba-mais {
+  margin-top: auto;
+  color: inherit;
+  font-weight: 700;
+}
+
+/* O link cobre a carta inteira: clicar em qualquer ponto abre o serviço */
+.carta .saiba-mais::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+}
+
+.carta:has(.saiba-mais:focus-visible) {
+  outline: 3px solid var(--text);
+  outline-offset: 3px;
+}
+
+.carta .saiba-mais:focus-visible {
+  outline: none;
+}
+
+.carta-1 {
+  background: var(--brand);
+  color: #FFFFFF;
+}
+
+.carta-2 {
+  background: var(--accent);
+}
+
+.carta-3 {
+  background: #D1CCFF;
+}
+
+/* ==========================================================
+   CENAS GRANDES (computador): abertura, cortina e pilha de cartas
+   ========================================================== */
+@media (min-width: 56rem) and (min-height: 560px) {
+
+  /* ----- Seta voadora ----- */
+  .anim .seta-voadora {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 45;
+    width: 84px;
+    height: auto;
+    pointer-events: none;
+    opacity: 0.92;
+    will-change: transform;
+  }
+
+  /* ----- Abertura da página inicial ----- */
+  .anim .cena {
+    height: 400vh;           /* 100vh de tela + 300vh de rolagem para a cena acontecer */
+    position: relative;
+  }
+
+  .anim .cena-palco {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .anim .cena-palco .hero-grade {
+    position: relative;
+    z-index: 2;
+    width: min(100% - 2rem, var(--largura));
+  }
+
+  /* Disco colorido que cresce a partir do círculo do logo até cobrir a tela */
+  .anim .cena-painel {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: var(--brand);
+    clip-path: circle(0px at 50% 50%);
+    opacity: 0;
+  }
+
+  .anim .hero-visual {
+    position: relative;
+    width: min(100%, 30rem);
+    aspect-ratio: 1;
+    justify-self: center;
+    border-radius: 50%;
+    overflow: hidden;
+  }
+
+  .anim .hero-visual .hero-logo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: 0;
+    border-radius: 0;
+  }
+
+  /* Frase que aparece linha por linha sobre o disco */
+  .anim .cena-frase {
+    display: flex;
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0 2rem;
+    text-align: center;
+    pointer-events: none;
+    font-family: var(--fonte-titulo);
+    font-weight: 700;
+    font-size: clamp(2rem, 4.6vw, 4.25rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: #FFFFFF;
+  }
+
+  .anim .cena-frase .linha {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.12em;
+  }
+
+  .anim .cena-frase .linha > span {
+    display: block;
+  }
+
+  /* ----- Cortina: a seção seguinte sobe por cima da cena fixa ----- */
+  .anim .pilha {
+    position: relative;
+    z-index: 3;
+    height: 340vh;
+    margin-top: -60vh;
+    padding-block: 0;
+    border-radius: 14px 14px 0 0;
+  }
+
+  .anim .pilha-palco {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .anim .pilha-grade {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 3rem;
+    align-items: center;
+    width: min(100% - 2rem, var(--largura));
+  }
+
+  .anim .pilha-intro {
+    margin-bottom: 0;
+  }
+
+  .anim .pilha-intro h2 {
+    font-size: clamp(2.2rem, 5vw, 4rem);
+  }
+
+  /* As cartas ficam sobrepostas e escalonadas: só o alto das primeiras aparece */
+  .anim .pilha-cartas {
+    display: block;
+    position: relative;
+    height: 25rem;
+  }
+
+  .anim .carta {
+    position: absolute;
+    top: calc(var(--i) * 4.75rem);
+    left: calc(var(--i) * 1.5rem);
+    width: min(26rem, 90%);
+    height: 15.5rem;
+    border: 1px solid rgba(11, 13, 23, 0.18);
+    will-change: transform;
+  }
+
+  .anim .carta-1 { --i: 0; z-index: 1; }
+  .anim .carta-2 { --i: 1; z-index: 2; }
+  .anim .carta-3 { --i: 2; z-index: 3; }
+}
+
+/* ==========================================================
+   FASE 2: vitrine de projetos, trilha do processo, preenchimento
+   de texto, marca do rodapé e animações para celular
+   ========================================================== */
+
+/* ---------- Toque: resposta visual ao apertar (celular) ---------- */
+.btn:active,
+.vitrine-abas a:active {
+  transform: scale(0.97);
+}
+
+/* ---------- Menu do celular: itens entram em sequência ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .js .menu.aberto li {
+    animation: menu-entra 0.4s ease both;
+  }
+  .js .menu.aberto li:nth-child(2) { animation-delay: 0.05s; }
+  .js .menu.aberto li:nth-child(3) { animation-delay: 0.1s; }
+  .js .menu.aberto li:nth-child(4) { animation-delay: 0.15s; }
+  .js .menu.aberto li:nth-child(5) { animation-delay: 0.2s; }
+}
+
+@keyframes menu-entra {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ---------- Frase em faixa colorida (celular, tablet e quando a cena grande não está ativa) ---------- */
+.frase-fill-secao {
+  padding-block: clamp(3rem, 10vw, 5rem);
+  background: var(--brand);
+}
+
+.frase-fill {
+  margin: 0;
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  font-size: clamp(1.9rem, 6.5vw, 3.2rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+}
+
+.frase-fill .linha-fill {
+  display: block;
+}
+
+/* ---------- Vitrine de projetos (home) ---------- */
+.vitrine-grade {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.vitrine-abas {
+  display: flex;
+  gap: 0.75rem;
+  margin: 0 -1rem;
+  padding: 0 1rem 0.25rem;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.vitrine-abas::-webkit-scrollbar {
+  display: none;
+}
+
+.vitrine-abas li {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+}
+
+.vitrine-abas a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 11rem;
+  height: 100%;
+  padding: 0.9rem 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--raio);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  transition: background-color 0.25s, border-color 0.25s, transform 0.15s;
+}
+
+.vitrine-abas a:hover {
+  border-color: var(--link);
+  color: var(--text);
+}
+
+.aba-tipo {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.aba-nome {
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+}
+
+.vitrine-abas a[aria-selected="true"] {
+  background: var(--brand);
+  border-color: var(--brand);
+}
+
+.vitrine-abas a[aria-selected="true"] .aba-tipo {
+  color: #FFFFFF;
+}
+
+.vitrine-painel {
+  display: grid;
+  gap: 1.25rem;
+  padding: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--raio);
+}
+
+.vitrine-midia {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--cor, var(--brand));
+}
+
+.vitrine-camada {
+  position: absolute;
+  inset: 0;
+  background: var(--cor, var(--brand));
+}
+
+.vitrine-camada img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* a imagem aparece inteira; a cor do projeto preenche as sobras */
+}
+
+.vitrine-tag {
+  margin: 0 0 0.5rem;
+  color: var(--link);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.vitrine-titulo {
+  display: block;
+  overflow: hidden;
+  margin-bottom: 0.6rem;
+  padding-bottom: 0.1em;
+  font-size: clamp(1.6rem, 4vw, 2.3rem);
+}
+
+.vitrine-titulo > span {
+  display: block;
+}
+
+.vitrine-desc {
+  color: var(--muted);
+}
+
+@media (min-width: 56rem) {
+  .vitrine-grade {
+    grid-template-columns: 16rem 1fr;
+    align-items: start;
+  }
+
+  .vitrine-abas {
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .vitrine-abas a {
+    min-width: 0;
+  }
+
+  .vitrine-painel {
+    grid-template-columns: 1.25fr 1fr;
+    align-items: center;
+    padding: 1.25rem;
+    gap: 1.75rem;
+  }
+}
+
+/* ---------- Carrossel de projetos no celular (página Projetos) ---------- */
+.dica-deslize {
+  display: none;
+}
+
+@media (max-width: 47.99rem) {
+  .carrossel {
+    display: flex;
+    gap: 1rem;
+    margin-inline: -1rem;
+    padding: 0.5rem 1rem 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 1rem;
+    scrollbar-width: none;
+  }
+
+  .carrossel::-webkit-scrollbar {
+    display: none;
+  }
+
+  .carrossel > li {
+    flex: 0 0 82%;
+    scroll-snap-align: center;
+    transform: scale(var(--esc, 1));
+    opacity: var(--op, 1);
+    transform-origin: 50% 60%;
+  }
+
+  .dica-deslize {
+    display: block;
+    margin: 0 0 0.25rem;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+}
+
+/* ---------- Marca gigante cortada no rodapé ---------- */
+.site-footer {
+  overflow: hidden;
+  padding-bottom: 0;
+}
+
+.rodape-gigante {
+  height: clamp(3.4rem, 12.5vw, 11.5rem);
+  margin-top: 1.25rem;
+  overflow: hidden;
+  user-select: none;
+}
+
+.rodape-gigante span {
+  display: block;
+  font-family: var(--fonte-titulo);
+  font-weight: 800;
+  font-size: clamp(5rem, 19.5vw, 18rem);
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  text-align: center;
+  color: var(--surface-2);
+}
+
+/* ---------- Trilha do processo ("Como trabalhamos") ---------- */
+.anim .passos {
+  position: relative;
+  grid-template-columns: 1fr;
+  padding-left: 2rem;
+}
+
+.anim .passos::before,
+.anim .passos::after {
+  content: "";
+  position: absolute;
+  left: 0.45rem;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--border);
+}
+
+.anim .passos::after {
+  background: var(--link);
+  transform-origin: top;
+  transform: scaleY(var(--prog, 0));
+}
+
+.anim .passos li::after {
+  content: "";
+  position: absolute;
+  left: -1.94rem;
+  top: 1.7rem;
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--border);
+  transition: background-color 0.3s, border-color 0.3s, transform 0.3s;
+  transform: scale(0.8);
+}
+
+.anim .passos li.ativo::after {
+  background: var(--link);
+  border-color: var(--link);
+  transform: scale(1.15);
+}
+
+.anim .passos li {
+  position: relative;
+}
+
+@media (min-width: 64rem) {
+  .anim .passos {
+    grid-template-columns: repeat(4, 1fr);
+    padding-left: 0;
+    padding-top: 2rem;
+  }
+
+  .anim .passos::before,
+  .anim .passos::after {
+    left: 0;
+    right: 0;
+    top: 0.45rem;
+    bottom: auto;
+    width: auto;
+    height: 2px;
+  }
+
+  .anim .passos::after {
+    transform-origin: left;
+    transform: scaleX(var(--prog, 0));
+  }
+
+  .anim .passos li::after {
+    left: 1.5rem;
+    top: -1.97rem;
+  }
+}
+
+/* ---------- Celular e tablet: cartas de serviço empilham ao rolar ---------- */
+.carta-1 { --i: 0; }
+.carta-2 { --i: 1; }
+.carta-3 { --i: 2; }
+
+@media (max-width: 55.99rem) {
+  .anim .pilha-cartas {
+    display: block;
+  }
+
+  .anim .carta {
+    position: sticky;
+    top: calc(1.5rem + var(--i) * 0.9rem);
+    min-height: 12.5rem;
+    margin-bottom: 1.5rem;
+    transform-origin: 50% 0;
+  }
+
+  /* Seta de crescimento vira um indicador de progresso na lateral */
+  .anim .seta-voadora {
+    display: block;
+    position: fixed;
+    top: 0;
+    right: 0.35rem;
+    z-index: 45;
+    width: 38px;
+    height: auto;
+    pointer-events: none;
+    opacity: 0.9;
+  }
+}
+
+/* Imagem do hero: no celular ela é recortada pelo contêiner (permite o zoom ao rolar) */
+.hero-visual {
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+/* A frase em faixa já está dentro da cena grande: some onde a cena aparece */
+@media (min-width: 56rem) and (min-height: 560px) {
+  .anim .frase-fill-secao {
+    display: none;
+  }
+}
+
+/* Correção do "flash" ao carregar: a seta, a frase da abertura e as cartas só aparecem
+   depois que o script as posicionou (classe anim-pronto, colocada pelo animacoes.js). */
+.anim:not(.anim-pronto) .seta-voadora,
+.anim:not(.anim-pronto) .cena-frase,
+.anim:not(.anim-pronto) .carta {
+  visibility: hidden;
+}
+
+/* ---------- Botão "Voltar para todos os projetos" ---------- */
+.btn-voltar {
+  min-height: 44px;
+  padding: 0.5rem 1.1rem 0.5rem 0.9rem;
+  font-size: 0.95rem;
+}
+
+.btn-voltar svg {
+  flex-shrink: 0;
+}
+
+.voltar-topo {
+  margin-bottom: 1.25rem;
+}
+
+.voltar-base {
+  margin: 2rem 0 0;
+}
+
+.anim .topo-pagina .voltar-topo {
+  opacity: 0;
+}
+
+
+/* ==========================================================
+   FASE 3: imagens inteiras nos cards e animação ao passar o mouse
+   ========================================================== */
+
+/* ---------- Moldura: mostra a imagem INTEIRA, sem cortar ---------- */
+/* A imagem fica contida na moldura; as sobras são preenchidas por uma versão
+   desfocada da própria foto (camada .moldura-fundo, com o caminho da foto no HTML). */
+.moldura {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+  background: var(--surface-2);
+}
+
+.moldura-fundo {
+  position: absolute;
+  inset: -28px;
+  background-position: center;
+  background-size: cover;
+  filter: blur(22px) brightness(0.55) saturate(1.15);
+}
+
+.moldura img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* ---------- Cards: animação ao passar o mouse (SÓ nos cards) ---------- */
+/* Só em aparelhos com mouse e para quem não pediu "reduzir movimento". */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card,
+  .card-projeto,
+  .carta {
+    overflow: hidden;
+  }
+
+  .card,
+  .card-projeto {
+    transition: translate 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                scale 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.25s,
+                box-shadow 0.45s;
+  }
+
+  .card:hover,
+  .card-projeto:hover {
+    translate: 0 -8px;
+    scale: 1.02;
+    border-color: var(--link);
+    box-shadow: 0 22px 40px -20px rgba(109, 93, 251, 0.6);
+  }
+
+  /* Faixa de luz que atravessa o card uma vez */
+  .card::after,
+  .card-projeto::after,
+  .carta::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.13) 50%, transparent 62%);
+    translate: -130% 0;
+    transition: translate 0.85s ease;
+  }
+
+  .card:hover::after,
+  .card-projeto:hover::after,
+  .carta:hover::after {
+    translate: 130% 0;
+  }
+
+  /* Cartas de serviço: já são movidas pela rolagem, então reagem com anel, sombra e título */
+  .carta {
+    transition: box-shadow 0.35s;
+  }
+
+  .carta h3 {
+    transition: translate 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .carta:hover {
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.5), 0 22px 36px -18px rgba(0, 0, 0, 0.7);
+  }
+
+  .carta:hover h3 {
+    translate: 6px 0;
+  }
+}

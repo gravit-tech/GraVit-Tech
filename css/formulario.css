@@ -1,0 +1,284 @@
+/* ==========================================================
+   FORMULARIO.CSS | formulário de contato em etapas (uma pergunta por vez)
+   Usado só na página contato.html, junto com js/formulario.js
+   ========================================================== */
+
+.assistente-rotulo {
+  margin: -0.25rem 0 1.25rem;
+  color: var(--muted);
+}
+
+.assistente-rotulo strong {
+  color: var(--text);
+}
+
+/* Cartão do formulário */
+.assistente {
+  padding: clamp(1.1rem, 3.5vw, 1.75rem);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--raio);
+}
+
+/* Topo: logo e contador de etapas */
+.assistente-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.9rem;
+}
+
+.assistente-logo {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 6px;
+}
+
+.assistente-contador {
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Barra de progresso */
+.assistente-barra {
+  height: 3px;
+  margin-bottom: 1.6rem;
+  background: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.assistente-barra > span {
+  display: block;
+  width: 20%;
+  height: 100%;
+  background: var(--link);
+  transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Etapa */
+.etapa {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.etapa-titulo {
+  display: block;
+  width: 100%;
+  margin: 0 0 0.35rem;
+  padding: 0;
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  font-size: clamp(1.4rem, 3.4vw, 1.85rem);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.etapa-titulo:focus {
+  outline: none;
+}
+
+.etapa-dica {
+  margin: 0 0 1.25rem;
+  color: var(--muted);
+  font-size: 0.98rem;
+}
+
+/* Opções (caixas de seleção e botões de opção, desenhados em CSS) */
+.opcoes {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.opcao {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-height: 3.4rem;
+  margin: 0;
+  padding: 0.8rem 1rem;
+  background: var(--bg);
+  border: 2px solid var(--border);
+  border-radius: var(--raio);
+  font-weight: 600;
+  line-height: 1.35;
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.opcao:hover {
+  border-color: var(--link);
+}
+
+/* O campo verdadeiro fica invisível, mas continua acessível por teclado e leitor de tela */
+.opcao input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.opcao-marca {
+  position: relative;
+  flex: 0 0 1.35rem;
+  width: 1.35rem;
+  height: 1.35rem;
+  border: 2px solid var(--muted);
+  border-radius: 50%;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.opcao--multi .opcao-marca {
+  border-radius: 5px;
+}
+
+.opcao-marca::after {
+  content: "";
+  position: absolute;
+  transition: transform 0.2s;
+}
+
+/* Ponto central do botão de opção */
+.opcao:not(.opcao--multi) .opcao-marca::after {
+  inset: 3px;
+  border-radius: 50%;
+  background: var(--bg);
+  transform: scale(0);
+}
+
+/* Visto da caixa de seleção */
+.opcao--multi .opcao-marca::after {
+  left: 0.36rem;
+  top: 0.08rem;
+  width: 0.34rem;
+  height: 0.68rem;
+  border: solid var(--bg);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg) scale(0);
+}
+
+.opcao:has(input:checked) {
+  background: rgba(109, 93, 251, 0.16);
+  border-color: var(--link);
+}
+
+.opcao:has(input:checked) .opcao-marca {
+  background: var(--link);
+  border-color: var(--link);
+}
+
+.opcao:not(.opcao--multi):has(input:checked) .opcao-marca::after {
+  transform: scale(1);
+}
+
+.opcao--multi:has(input:checked) .opcao-marca::after {
+  transform: rotate(45deg) scale(1);
+}
+
+.opcao:has(input:focus-visible) {
+  outline: 3px solid var(--link);
+  outline-offset: 2px;
+}
+
+/* Campos de texto dentro das etapas */
+.etapa .campo:last-of-type {
+  margin-bottom: 0;
+}
+
+.etapa textarea {
+  min-height: 8rem;
+}
+
+/* Botões */
+.assistente-acoes {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.assistente-acoes .btn {
+  flex: 1;
+}
+
+.btn-texto {
+  min-height: 48px;
+  padding: 0.5rem 0.6rem;
+  background: none;
+  border: 0;
+  color: var(--text);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.btn-texto:hover {
+  color: var(--link-hover);
+}
+
+.assistente .aviso-form {
+  margin-top: 1rem;
+}
+
+/* Tela final */
+.assistente-final {
+  padding: clamp(1.1rem, 3.5vw, 1.75rem);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--raio);
+}
+
+.final-titulo {
+  margin: 0 0 0.6rem;
+  font-size: clamp(1.7rem, 4vw, 2.2rem);
+}
+
+.final-titulo:focus {
+  outline: none;
+}
+
+.final-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.25rem 0 1rem;
+}
+
+.final-acoes .btn {
+  flex: 1 1 14rem;
+}
+
+.final-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.25rem;
+}
+
+.final-links a {
+  font-weight: 700;
+}
+
+.final-links .btn-texto {
+  padding-left: 0;
+}
+
+/* Quem pediu "reduzir movimento": barra e marcas mudam sem transição */
+@media (prefers-reduced-motion: reduce) {
+  .assistente-barra > span,
+  .opcao,
+  .opcao-marca,
+  .opcao-marca::after {
+    transition: none;
+  }
+}
