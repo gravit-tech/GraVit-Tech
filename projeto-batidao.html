@@ -3,17 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sistema Batidão | GraVit Tech – Projetos</title>
+  <title>Sistema Batidão | Projetos | GraVit Tech</title>
   <meta name="description" content="Um sistema de pedidos instalável no celular, feito sob medida para uma casa de sucos.">
-  <meta name="theme-color" content="#4338ca">
+  <meta name="theme-color" content="#0B0D17">
   <meta property="og:title" content="Sistema Batidão | GraVit Tech">
   <meta property="og:description" content="Um sistema de pedidos instalável no celular, feito sob medida para uma casa de sucos.">
   <meta property="og:type" content="website">
   <link rel="icon" href="img/logo-gravit.svg" type="image/svg+xml">
+  <script>(function(d){if(matchMedia("(prefers-reduced-motion: no-preference)").matches){d.classList.add("anim");setTimeout(function(){if(!window.gsap)d.classList.remove("anim")},3000)}})(document.documentElement)</script>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/natal.css">
+  <link rel="stylesheet" href="css/animacoes.css">
   <script src="js/main.js" defer></script>
   <script src="js/natal.js" defer></script>
+  <script src="js/vendor/gsap.min.js" defer></script>
+  <script src="js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="js/animacoes.js" defer></script>
+  <script src="js/interacoes.js" defer></script>
 </head>
 <body>
 
@@ -27,7 +33,7 @@
       </a>
 
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">
-        <span aria-hidden="true">☰</span> Menu
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" focusable="false"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2" fill="none"/></svg> Menu
       </button>
 
       <nav aria-label="Principal">
@@ -46,6 +52,7 @@
 
     <section class="topo-pagina" aria-labelledby="titulo-pagina">
       <div class="container">
+        <a class="btn btn-contorno btn-voltar voltar-topo" href="projetos.html#lista-projetos"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 18 18"><path d="M11 3 5 9l6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Voltar para todos os projetos</a>
         <nav class="migalhas" aria-label="Você está em">
           <ol>
             <li><a href="projetos.html">Projetos</a></li>
@@ -89,9 +96,9 @@
       <div class="container">
         <div class="cabecalho-secao"><h2 id="titulo-imagens">Imagens da interface</h2></div>
         <ul class="galeria" role="list">
-          <li><figure><img src="img/batidao-1.jpg" alt="Tela 1 da interface do projeto Sistema Batidão" width="1200" height="800" loading="lazy"><figcaption>Interface do Sistema Batidão – tela 1</figcaption></figure></li>
-          <li><figure><img src="img/batidao-2.jpg" alt="Tela 2 da interface do projeto Sistema Batidão" width="1200" height="800" loading="lazy"><figcaption>Interface do Sistema Batidão – tela 2</figcaption></figure></li>
-          <li><figure><img src="img/batidao-3.jpg" alt="Tela 3 da interface do projeto Sistema Batidão" width="1200" height="800" loading="lazy"><figcaption>Interface do Sistema Batidão – tela 3</figcaption></figure></li>
+          <li><figure><div class="moldura"><span class="moldura-fundo" style="background-image:url('img/batidao-1.jpg')" aria-hidden="true"></span><img src="img/batidao-1.jpg" alt="Tela 1 da interface do projeto Sistema Batidão" width="1200" height="800" loading="lazy"></div><figcaption>Interface do Sistema Batidão, tela 1</figcaption></figure></li>
+          <li><figure><div class="moldura"><span class="moldura-fundo" style="background-image:url('img/batidao-2.jpg')" aria-hidden="true"></span><img src="img/batidao-2.jpg" alt="Tela 2 da interface do projeto Sistema Batidão" width="1200" height="800" loading="lazy"></div><figcaption>Interface do Sistema Batidão, tela 2</figcaption></figure></li>
+          <li><figure><div class="moldura"><span class="moldura-fundo" style="background-image:url('img/batidao-3.jpg')" aria-hidden="true"></span><img src="img/batidao-3.jpg" alt="Tela 3 da interface do projeto Sistema Batidão" width="1200" height="800" loading="lazy"></div><figcaption>Interface do Sistema Batidão, tela 3</figcaption></figure></li>
         </ul>
       </div>
     </section>
@@ -103,6 +110,7 @@
           <source src="video/batidao.mp4" type="video/mp4">
           <p>Seu navegador não reproduz vídeo. <a href="video/batidao.mp4">Baixe o vídeo do projeto</a>.</p>
         </video>
+        <p class="voltar-base"><a class="btn btn-contorno btn-voltar" href="projetos.html#lista-projetos"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 18 18"><path d="M11 3 5 9l6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Voltar para todos os projetos</a></p>
       </div>
     </section>
 
@@ -134,13 +142,20 @@
           <li><a href="contato.html">Contato</a></li>
         </ul>
       </nav>
+      <nav aria-label="Informações legais">
+        <p class="rodape-titulo">Legal</p>
+        <ul class="rodape-links" role="list">
+          <li><a href="privacidade.html">Política de Privacidade</a></li>
+          <li><a href="termos.html">Termos de Uso</a></li>
+        </ul>
+      </nav>
       <div>
         <p class="rodape-titulo">Contato</p>
         <p><a href="contato.html">Peça um orçamento</a></p>
       </div>
     </div>
-    <p class="container direitos">Tecnologia Gravitacional</p>
     <p class="container direitos">© 2026 GraVit Tech. Todos os direitos reservados.</p>
+    <div class="rodape-gigante" aria-hidden="true"><span>GRAVIT</span></div>
   </footer>
 
 </body>

@@ -3,17 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Portfólio | GraVit Tech – Sites, Apps e Visibilidade Online</title>
-  <meta name="description" content="Criamos sites, aplicativos e aumentamos a visibilidade do seu negócio na internet. Peça seu orçamento.">
-  <meta name="theme-color" content="#4338ca">
-  <meta property="og:title" content="GraVit Tech – Sites, Apps e Visibilidade Online">
-  <meta property="og:description" content="Criamos sites, aplicativos e aumentamos a visibilidade do seu negócio na internet.">
+  <title>GraVit Tech | Sites, aplicativos e visibilidade online</title>
+  <meta name="description" content="Dupla de programadores e analistas que cria sites, aplicativos e estratégias de marketing para o seu negócio ser encontrado na internet. Peça seu orçamento.">
+  <meta name="theme-color" content="#0B0D17">
+  <meta property="og:title" content="GraVit Tech | Sites, aplicativos e visibilidade online">
+  <meta property="og:description" content="Sites, aplicativos e marketing para o seu negócio ser encontrado na internet.">
   <meta property="og:type" content="website">
   <link rel="icon" href="img/logo-gravit.svg" type="image/svg+xml">
+  <script>(function(d){if(matchMedia("(prefers-reduced-motion: no-preference)").matches){d.classList.add("anim");setTimeout(function(){if(!window.gsap)d.classList.remove("anim")},3000)}})(document.documentElement)</script>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/natal.css">
+  <link rel="stylesheet" href="css/animacoes.css">
   <script src="js/main.js" defer></script>
   <script src="js/natal.js" defer></script>
+  <script src="js/vendor/gsap.min.js" defer></script>
+  <script src="js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="js/animacoes.js" defer></script>
+  <script src="js/interacoes.js" defer></script>
 </head>
 <body>
 
@@ -27,7 +33,7 @@
       </a>
 
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">
-        <span aria-hidden="true">☰</span> Menu
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" focusable="false"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2" fill="none"/></svg> Menu
       </button>
 
       <nav aria-label="Principal">
@@ -44,52 +50,95 @@
 
   <main id="conteudo" tabindex="-1">
 
-    <section class="hero" aria-labelledby="titulo-hero">
+    <div class="cena" id="cena">
+    <section class="hero cena-palco" aria-labelledby="titulo-hero">
+      <div class="cena-painel" aria-hidden="true"></div>
       <div class="container hero-grade">
         <div class="hero-texto">
-        <p class="etiqueta">Serviços em tecnologia</p>
-        <h1 id="titulo-hero">
-          Sites, apps e presença online para o seu negócio
-          <span class="destaque">lucrar mais</span>
-        </h1>
+        <h1 id="titulo-hero">Sites, aplicativos e marketing para o seu negócio ser encontrado</h1>
         <p class="lead">
-          Somos uma dupla de programadores e analistas. Criamos sites, aplicativos e
-          estratégias para que mais clientes encontrem o seu estabelecimento.
+          Somos Gustavo e Vitor, programadores e analistas. Gustavo desenvolve os sistemas
+          e Vitor cuida da visibilidade online e do marketing. Você fala direto com quem faz o trabalho.
         </p>
-        <p class="slogan">“Unidos pelo propósito, movidos pela excelência.”</p>
         <div class="acoes">
           <a class="btn" href="contato.html">Peça um orçamento</a>
           <a class="btn btn-contorno" href="projetos.html">Ver nossos projetos</a>
         </div>
         </div>
-        <img class="hero-logo" src="img/logo-gravit-banner-natal.jpg" alt="Logo da GraVit Tech: as letras G e V formadas por circuitos, com uma seta de crescimento. Sites, apps e marketing." width="1000" height="558">
+        <div class="hero-visual">
+          <img class="hero-logo" src="img/logo-gravit-banner.jpg" alt="Logo da GraVit Tech: as letras G e V formadas por circuitos, com uma seta de crescimento. Sites, apps e marketing." width="1000" height="558">
+        </div>
+      </div>
+    <p class="cena-frase" aria-hidden="true">
+        <span class="linha"><span>Você conta a ideia e nós,</span></span>
+        <span class="linha"><span>Documentamos.</span></span>
+        <span class="linha"><span>Programamos.</span></span>
+        <span class="linha"><span>E seu projeto vai ao ar.</span></span>
+      </p>
+    </section>
+    </div>
+
+    <section class="frase-fill-secao" aria-label="Como funciona, em uma frase">
+      <div class="container">
+        <p class="frase-fill">Você conta a ideia. A gente documenta, analisa e programa. Seu negócio vai ao ar.</p>
       </div>
     </section>
 
-    <section class="secao secao-alt" aria-labelledby="titulo-servicos">
+    <section class="pilha" aria-labelledby="titulo-servicos">
+      <div class="pilha-palco">
+        <div class="container pilha-grade">
+          <div class="pilha-intro">
+            <h2 id="titulo-servicos">O que fazemos</h2>
+            <p>Três serviços para o seu negócio ser encontrado e vender mais.</p>
+          </div>
+
+          <ul class="pilha-cartas" role="list">
+            <li class="carta carta-1">
+              <h3>Criação de sites</h3>
+              <p>Sites institucionais, páginas de venda (e-commerce) e catálogos online com pedido por WhatsApp.</p>
+              <a class="saiba-mais" href="servicos.html#sites">Saiba mais<span class="sr-only"> sobre criação de sites</span></a>
+            </li>
+            <li class="carta carta-2">
+              <h3>Aplicativos e PWAs</h3>
+              <p>Apps e PWAs sob medida para organizar, automatizar e vender mais o seu produto ou serviço.</p>
+              <a class="saiba-mais" href="servicos.html#apps">Saiba mais<span class="sr-only"> sobre aplicativos</span></a>
+            </li>
+            <li class="carta carta-3">
+              <h3>Visibilidade online e marketing</h3>
+              <p>Análise de mercado, tendências e marketing para o seu estabelecimento atrair mais clientes.</p>
+              <a class="saiba-mais" href="servicos.html#visibilidade">Saiba mais<span class="sr-only"> sobre visibilidade online</span></a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao vitrine" aria-labelledby="titulo-vitrine">
       <div class="container">
         <div class="cabecalho-secao">
-          <h2 id="titulo-servicos">O que fazemos</h2>
-          <p>Três serviços para o seu negócio crescer dentro e fora da internet.</p>
+          <h2 id="titulo-vitrine">Projetos no ar</h2>
+          <p>Escolha um projeto para ver o que fizemos e como ele funciona.</p>
         </div>
 
-        <ul class="grade" role="list">
-          <li class="card">
-            <h3>Criação de sites</h3>
-            <p>Sites.</p>
-            <a class="saiba-mais" href="servicos.html#sites">Saiba mais<span class="sr-only"> sobre criação de sites</span></a>
-          </li>
-          <li class="card">
-            <h3>Aplicativos e PWAs</h3>
-            <p>Apps e PWAs sob medida para organizar, automatizar e vender mais.</p>
-            <a class="saiba-mais" href="servicos.html#apps">Saiba mais<span class="sr-only"> sobre aplicativos</span></a>
-          </li>
-          <li class="card">
-            <h3>Visibilidade online e Marketing para a sua empresa/loja</h3>
-            <p>Análise de mercado, tendências e marketing para o seu estabelecimento atrair mais clientes.</p>
-            <a class="saiba-mais" href="servicos.html#visibilidade">Saiba mais<span class="sr-only"> sobre visibilidade online</span></a>
-          </li>
-        </ul>
+        <div class="vitrine-grade">
+          <ul class="vitrine-abas" role="list" aria-label="Projetos">
+            <li><a href="projeto-batidao.html" data-tag="PWA/APK" data-titulo="Sistema Batidão" data-cor="#6D5DFB" data-img="img/batidao-capa.jpg" data-alt="Imagem principal do projeto Sistema Batidão" data-desc="App de pedidos da Casa de Sucos Batidão: o cliente pede pelo celular e a equipe acompanha tudo em tempo real."><span class="aba-tipo">PWA/APK</span><span class="aba-nome">Sistema Batidão</span></a></li>
+            <li><a href="projeto-fungai.html" data-tag="PWA com IA" data-titulo="FungAi" data-cor="#38BDF8" data-img="img/fungai-capa.jpg" data-alt="Imagem principal do projeto FungAi" data-desc="Site de inteligência artificial em formato de PWA que analisa a foto de uma folha e indica se há sinais de doença ou se é saudável."><span class="aba-tipo">PWA com IA</span><span class="aba-nome">FungAi</span></a></li>
+            <li><a href="projeto-tenis.html" data-tag="Site" data-titulo="Passo Certo" data-cor="#D1CCFF" data-img="img/tenis-capa.jpg" data-alt="Imagem principal do projeto Passo Certo" data-desc="Site de demonstração de habilidades com busca, filtros por categoria e botão para ir à loja do vendedor e encontrar o tênis mais barato."><span class="aba-tipo">Site</span><span class="aba-nome">Passo Certo</span></a></li>
+          </ul>
+
+          <div class="vitrine-painel" id="painel-vitrine">
+            <div class="vitrine-midia" style="--cor:#6D5DFB">
+              <div class="vitrine-camada" style="--cor:#6D5DFB"><img src="img/batidao-capa.jpg" alt="Imagem principal do projeto Sistema Batidão" width="600" height="400" loading="lazy"></div>
+            </div>
+            <div class="vitrine-texto">
+              <p class="vitrine-tag">PWA</p>
+              <h3 class="vitrine-titulo"><span>Sistema Batidão</span></h3>
+              <p class="vitrine-desc">App de pedidos da Casa de Sucos Batidão: o cliente pede pelo celular e a equipe acompanha tudo em tempo real.</p>
+              <a class="btn vitrine-link" href="projeto-batidao.html">Ver projeto<span class="sr-only"> selecionado</span></a>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -102,24 +151,24 @@
 
         <ol class="passos" role="list">
           <li>
-            <h3>Conversa/Levantamento de Requisitos</h3>
-            <p>Entendemos o seu negócio, a sua necessidade, resolvemos problemas/desafios
-               e levantamos requisitos para o seu projeto.</p>
+            <h3>Conversa e levantamento de requisitos</h3>
+            <p>Entendemos o seu negócio e a sua necessidade, discutimos os desafios
+               e levantamos os requisitos do projeto.</p>
           </li>
           <li>
             <h3>Proposta</h3>
-            <p>Você recebe o valor, como será o contrato, o prazo e a forma de trabalho. Tudo isso obtido
-               em reunião.</p>
+            <p>Você recebe o valor, as condições do contrato, o prazo e a forma de trabalho,
+               tudo definido em reunião.</p>
           </li>
           <li>
             <h3>Desenvolvimento</h3>
-            <p>Criamos todo o escopo de soluções, como será o seu projeto em diagramas,
-               mostramos o layout para você aprovar para começarmos a criação da sua ideia.</p>
+            <p>Desenhamos o escopo e os diagramas do projeto e mostramos o layout
+               para você aprovar antes de começarmos a programar.</p>
           </li>
           <li>
             <h3>Entrega</h3>
-            <p>Te mostramos como ficou o resultado, verificamos todo o projeto, te entregamos e
-              publicamos tudo com orientações de como usar e acompanhar.</p>
+            <p>Mostramos o resultado, revisamos o projeto, publicamos tudo e
+              ensinamos como usar e acompanhar.</p>
           </li>
         </ol>
       </div>
@@ -128,9 +177,9 @@
     <section class="secao" aria-labelledby="titulo-cta">
       <div class="container">
         <div class="cta">
-          <h2 id="titulo-cta">Vamos tirar o seu projeto do papel?</h2>
-          <p>Conte o que você precisa e responderemos o mais rápido possível.</p>
-          <a class="btn" href="contato.html">Falar com a gente</a>
+          <h2 id="titulo-cta">Precisa de um site, um aplicativo ou de mais clientes online?</h2>
+          <p>Descreva o seu caso. Respondemos pelo WhatsApp ou por e-mail.</p>
+          <a class="btn" href="contato.html">Peça um orçamento</a>
         </div>
       </div>
     </section>
@@ -153,14 +202,20 @@
           <li><a href="contato.html">Contato</a></li>
         </ul>
       </nav>
+      <nav aria-label="Informações legais">
+        <p class="rodape-titulo">Legal</p>
+        <ul class="rodape-links" role="list">
+          <li><a href="privacidade.html">Política de Privacidade</a></li>
+          <li><a href="termos.html">Termos de Uso</a></li>
+        </ul>
+      </nav>
       <div>
         <p class="rodape-titulo">Contato</p>
         <p><a href="contato.html">Peça um orçamento</a></p>
       </div>
     </div>
-    <p class="container direitos">Tecnologia Gravitacional</p>
     <p class="container direitos">© 2026 GraVit Tech. Todos os direitos reservados.</p>
+    <div class="rodape-gigante" aria-hidden="true"><span>GRAVIT</span></div>
   </footer>
-
 </body>
 </html>

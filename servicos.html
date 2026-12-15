@@ -3,17 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Serviços | GraVit Tech – Sites, Apps e Visibilidade Online</title>
+  <title>Serviços | GraVit Tech</title>
   <meta name="description" content="Conheça nossos serviços: criação de sites, desenvolvimento de aplicativos e aumento da visibilidade online do seu negócio.">
-  <meta name="theme-color" content="#4338ca">
+  <meta name="theme-color" content="#0B0D17">
   <meta property="og:title" content="Serviços | GraVit Tech">
   <meta property="og:description" content="Criação de sites, aplicativos e visibilidade online para o seu negócio.">
   <meta property="og:type" content="website">
   <link rel="icon" href="img/logo-gravit.svg" type="image/svg+xml">
+  <script>(function(d){if(matchMedia("(prefers-reduced-motion: no-preference)").matches){d.classList.add("anim");setTimeout(function(){if(!window.gsap)d.classList.remove("anim")},3000)}})(document.documentElement)</script>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/natal.css">
+  <link rel="stylesheet" href="css/animacoes.css">
   <script src="js/main.js" defer></script>
   <script src="js/natal.js" defer></script>
+  <script src="js/vendor/gsap.min.js" defer></script>
+  <script src="js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="js/animacoes.js" defer></script>
+  <script src="js/interacoes.js" defer></script>
 </head>
 <body>
 
@@ -27,7 +33,7 @@
       </a>
 
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">
-        <span aria-hidden="true">☰</span> Menu
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" focusable="false"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2" fill="none"/></svg> Menu
       </button>
 
       <nav aria-label="Principal">
@@ -47,8 +53,7 @@
     <section class="topo-pagina" aria-labelledby="titulo-pagina">
       <div class="container">
         <h1 id="titulo-pagina">Nossos serviços</h1>
-        <p class="lead">Tudo o que o seu negócio precisa para ser visto e lembrado na internet.</p>
-        <p class="slogan">“Atraindo resultados, edificando propósitos.”</p>
+        <p class="lead">Do site ao marketing, três serviços feitos pela mesma dupla.</p>
       </div>
     </section>
 
@@ -111,11 +116,10 @@
           <h3>O que está incluso</h3>
           <ul class="lista-check" role="list">
             <li>Criação do sistema junto com a publicação na internet</li>
-            <li>Atualização da empresa/estabelecimento na busca do Google com o sistema aparecendo
-              para que quem estiver pesquisando veja
-            </li>
             <li>Orientação para as redes sociais</li>
             <li>Relatórios simples para você acompanhar</li>
+            <li>Atualização da empresa/estabelecimento na busca do Google com o sistema aparecendo
+              para que quem estiver pesquisando veja</li>
           </ul>
         </div>
       </div>
@@ -170,13 +174,20 @@
           <li><a href="contato.html">Contato</a></li>
         </ul>
       </nav>
+      <nav aria-label="Informações legais">
+        <p class="rodape-titulo">Legal</p>
+        <ul class="rodape-links" role="list">
+          <li><a href="privacidade.html">Política de Privacidade</a></li>
+          <li><a href="termos.html">Termos de Uso</a></li>
+        </ul>
+      </nav>
       <div>
         <p class="rodape-titulo">Contato</p>
         <p><a href="contato.html">Peça um orçamento</a></p>
       </div>
     </div>
-    <p class="container direitos">Tecnologia Gravitacional</p>
     <p class="container direitos">© 2026 GraVit Tech. Todos os direitos reservados.</p>
+    <div class="rodape-gigante" aria-hidden="true"><span>GRAVIT</span></div>
   </footer>
 
 </body>

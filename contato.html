@@ -3,17 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Contato | GraVit Tech – Peça seu Orçamento</title>
+  <title>Contato | GraVit Tech</title>
   <meta name="description" content="Fale com a gente pelo WhatsApp, e-mail ou formulário e peça o orçamento do seu site, aplicativo ou trabalho de visibilidade online.">
-  <meta name="theme-color" content="#4338ca">
+  <meta name="theme-color" content="#0B0D17">
   <meta property="og:title" content="Contato | GraVit Tech">
   <meta property="og:description" content="Peça seu orçamento pelo WhatsApp, e-mail ou formulário.">
   <meta property="og:type" content="website">
   <link rel="icon" href="img/logo-gravit.svg" type="image/svg+xml">
+  <script>(function(d){if(matchMedia("(prefers-reduced-motion: no-preference)").matches){d.classList.add("anim");setTimeout(function(){if(!window.gsap)d.classList.remove("anim")},3000)}})(document.documentElement)</script>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/natal.css">
+  <link rel="stylesheet" href="css/animacoes.css">
+  <link rel="stylesheet" href="css/formulario.css">
   <script src="js/main.js" defer></script>
   <script src="js/natal.js" defer></script>
+  <script src="js/vendor/gsap.min.js" defer></script>
+  <script src="js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="js/animacoes.js" defer></script>
+  <script src="js/interacoes.js" defer></script>
+  <script src="js/formulario.js" defer></script>
 </head>
 <body>
 
@@ -27,7 +35,7 @@
       </a>
 
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">
-        <span aria-hidden="true">☰</span> Menu
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" focusable="false"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2" fill="none"/></svg> Menu
       </button>
 
       <nav aria-label="Principal">
@@ -46,11 +54,9 @@
 
     <section class="topo-pagina" aria-labelledby="titulo-pagina">
       <div class="container">
-        <h1 id="titulo-pagina">Fale com a gente pelo WhatsApp 
-          ou entre em contato pelo E-mail</h1>
-        <p class="lead">Conte o que você precisa ou marque uma reunião conosco e 
-          responderemos o mais rápido possível.</p>
-        <p class="slogan">“Bases sólidas, resultados que elevam.”</p>
+        <h1 id="titulo-pagina">Peça seu orçamento</h1>
+        <p class="lead">Fale com a gente pelo WhatsApp ou por e-mail e conte o que você precisa.
+          Respondemos o mais rápido possível.</p>
       </div>
     </section>
 
@@ -58,13 +64,13 @@
       <div class="container duas-colunas">
 
         <div>
-          <h2>Nos adicione ou mande-nos uma mensagem pelo E-mail</h2>
+          <h2>Contato direto</h2>
           <ul class="contatos" role="list">
             <li class="card contato-item">
               <div>
                 <h3>WhatsApp</h3>
-                <p><a href="https://wa.me/5519989798331">Chamar no WhatsApp | Contato Gustavo</a></p>
-                <p><a href="https://wa.me/5519984226812">Chamar no WhatsApp | Contato Vitor</a></p>
+                <p><a href="https://wa.me/5519989798331">Gustavo: chamar no WhatsApp</a></p>
+                <p><a href="https://wa.me/5519984226812">Vitor: chamar no WhatsApp</a></p>
               </div>
             </li>
             <li class="card contato-item">
@@ -78,45 +84,90 @@
         </div>
 
         <div class="formulario">
-          <h2 id="titulo-formulario">Envie uma mensagem pronta direto para o nosso WhatsApp | Contato: Gustavo</h2>
+          <h2 id="titulo-formulario">Conte o seu projeto em poucos passos</h2>
+          <p class="assistente-rotulo">Uma pergunta de <strong>cada vez</strong>. Leva menos de um minuto.</p>
 
-          <div id="resumo-erros" class="resumo-erros" tabindex="-1" hidden></div>
-
-          <p id="mensagem-sucesso" class="sucesso" tabindex="-1" role="status" hidden>
-            Tudo certo! Abrimos o WhatsApp com a sua mensagem pronta. É só tocar em enviar.
-          </p>
-          <form id="form-contato" data-whatsapp="5519989798331" novalidate>
-
-            <div class="campo">
-              <label for="nome">Nome <span class="obrig">(obrigatório)</span></label>
-              <input type="text" id="nome" name="nome" autocomplete="name" required aria-describedby="erro-nome">
-              <p class="erro" id="erro-nome"></p>
+          <form id="form-contato" class="assistente" data-whatsapp="5519989798331" novalidate>
+            <div class="assistente-topo">
+              <img class="assistente-logo" src="img/logo-gravit.svg" alt="" width="28" height="28">
+              <span class="assistente-contador" id="assistente-contador" aria-hidden="true">1 / 5</span>
             </div>
+            <div class="assistente-barra" role="progressbar" aria-label="Progresso do formulário" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1"><span></span></div>
+            <p class="sr-only" id="assistente-anuncio" role="status" aria-live="polite"></p>
 
-            <div class="campo">
-              <label for="email">E-mail <span class="obrig">(obrigatório)</span></label>
-              <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="erro-email">
-              <p class="erro" id="erro-email"></p>
+            <fieldset class="etapa" data-etapa="1">
+              <legend class="etapa-titulo" tabindex="-1">Com o que você precisa de ajuda?</legend>
+              <p class="etapa-dica">Marque o que quiser.</p>
+              <div class="opcoes">
+                <label class="opcao opcao--multi"><input type="checkbox" name="servico" value="Criar um site novo"><span class="opcao-marca" aria-hidden="true"></span><span>Criar um site novo</span></label>
+                <label class="opcao opcao--multi"><input type="checkbox" name="servico" value="Criar um aplicativo ou PWA"><span class="opcao-marca" aria-hidden="true"></span><span>Criar um aplicativo ou PWA</span></label>
+                <label class="opcao opcao--multi"><input type="checkbox" name="servico" value="Aumentar a visibilidade online e o marketing"><span class="opcao-marca" aria-hidden="true"></span><span>Aumentar a visibilidade online e o marketing</span></label>
+                <label class="opcao opcao--multi"><input type="checkbox" name="servico" value="Ainda não sei, quero conversar"><span class="opcao-marca" aria-hidden="true"></span><span>Ainda não sei, quero conversar</span></label>
+              </div>
+              <p class="erro" id="erro-etapa-1" role="alert"></p>
+            </fieldset>
+            <fieldset class="etapa" data-etapa="2">
+              <legend class="etapa-titulo" tabindex="-1">Qual é o seu objetivo principal?</legend>
+              <p class="etapa-dica">Escolha a opção mais próxima.</p>
+              <div class="opcoes">
+                <label class="opcao"><input type="radio" name="objetivo" value="Conseguir mais clientes ou vendas"><span class="opcao-marca" aria-hidden="true"></span><span>Conseguir mais clientes ou vendas</span></label>
+                <label class="opcao"><input type="radio" name="objetivo" value="Organizar e automatizar o meu negócio"><span class="opcao-marca" aria-hidden="true"></span><span>Organizar e automatizar o meu negócio</span></label>
+                <label class="opcao"><input type="radio" name="objetivo" value="Ter uma presença profissional na internet"><span class="opcao-marca" aria-hidden="true"></span><span>Ter uma presença profissional na internet</span></label>
+                <label class="opcao"><input type="radio" name="objetivo" value="Outro objetivo"><span class="opcao-marca" aria-hidden="true"></span><span>Outro objetivo</span></label>
+              </div>
+              <p class="erro" id="erro-etapa-2" role="alert"></p>
+            </fieldset>
+            <fieldset class="etapa" data-etapa="3">
+              <legend class="etapa-titulo" tabindex="-1">Para quando você precisa?</legend>
+              <p class="etapa-dica">Só para a gente se organizar. Você pode ajustar depois.</p>
+              <div class="opcoes">
+                <label class="opcao"><input type="radio" name="prazo" value="O quanto antes"><span class="opcao-marca" aria-hidden="true"></span><span>O quanto antes</span></label>
+                <label class="opcao"><input type="radio" name="prazo" value="Em 1 a 2 meses"><span class="opcao-marca" aria-hidden="true"></span><span>Em 1 a 2 meses</span></label>
+                <label class="opcao"><input type="radio" name="prazo" value="Sem pressa, estou pesquisando"><span class="opcao-marca" aria-hidden="true"></span><span>Sem pressa, estou pesquisando</span></label>
+              </div>
+              <p class="erro" id="erro-etapa-3" role="alert"></p>
+            </fieldset>
+            <fieldset class="etapa" data-etapa="4">
+              <legend class="etapa-titulo" tabindex="-1">Quer contar mais alguma coisa?</legend>
+              <p class="etapa-dica">Opcional. Pode ser uma ideia solta, um site de que você gosta ou uma dúvida.</p>
+              <label class="sr-only" for="detalhes">Detalhes do projeto</label>
+              <textarea id="detalhes" name="detalhes" rows="5" autocomplete="off"></textarea>
+              <p class="erro" id="erro-etapa-4" role="alert"></p>
+            </fieldset>
+            <fieldset class="etapa" data-etapa="5">
+              <legend class="etapa-titulo" tabindex="-1">Como podemos te chamar?</legend>
+              <p class="etapa-dica">A conversa continua no WhatsApp do Gustavo. Para falar com o Vitor, use os contatos ao lado.</p>
+              <div class="campo">
+                <label for="nome">Nome</label>
+                <input type="text" id="nome" name="nome" autocomplete="name">
+              </div>
+              <div class="campo">
+                <label for="email">E-mail <span class="obrig">(opcional)</span></label>
+                <input type="email" id="email" name="email" autocomplete="email">
+              </div>
+              <p class="erro" id="erro-etapa-5" role="alert"></p>
+            </fieldset>
+
+            <div class="assistente-acoes">
+              <button type="button" class="btn-texto" id="assistente-voltar" hidden>Voltar</button>
+              <button type="submit" class="btn" id="assistente-continuar">Continuar</button>
             </div>
-
-            <div class="campo">
-              <label for="servico">Serviço que pode te interessar</label>
-              <select id="servico" name="servico">
-                <option>Criação de site</option>
-                <option>Aplicativo</option>
-                <option>Visibilidade online e aumento no marketing</option>
-                <option>Ainda não sei, quero conversar</option>
-              </select>
-            </div>
-
-            <div class="campo">
-              <label for="mensagem">Mensagem <span class="obrig">(obrigatório)</span></label>
-              <textarea id="mensagem" name="mensagem" rows="5" required aria-describedby="erro-mensagem"></textarea>
-              <p class="erro" id="erro-mensagem"></p>
-            </div>
-
-            <button type="submit" class="btn">Enviar pelo WhatsApp</button>
+            <p class="aviso-form" id="assistente-aviso" hidden>Ao enviar, o WhatsApp abre com a sua mensagem pronta. Este site não guarda o que você digita. Saiba mais na <a href="privacidade.html">Política de Privacidade</a>.</p>
           </form>
+
+          <div class="assistente-final" id="assistente-final" hidden>
+            <h3 class="final-titulo" id="final-titulo" tabindex="-1">Valeu.</h3>
+            <p>Abrimos o WhatsApp com a sua mensagem pronta. É só tocar em enviar. Se ele não abriu, use o botão abaixo.</p>
+            <div class="final-acoes">
+              <a class="btn" id="final-whatsapp" href="https://wa.me/5519989798331" target="_blank" rel="noopener">Abrir o WhatsApp<span class="sr-only"> (abre em uma nova aba)</span></a>
+              <button type="button" class="btn btn-contorno" id="final-copiar">Copiar detalhes do pedido</button>
+            </div>
+            <div class="final-links">
+              <a href="index.html">Voltar ao início</a>
+              <button type="button" class="btn-texto" id="final-recomecar">Começar de novo</button>
+            </div>
+            <p class="sr-only" id="final-aviso" role="status" aria-live="polite"></p>
+          </div>
         </div>
 
       </div>
@@ -140,13 +191,20 @@
           <li><a href="contato.html">Contato</a></li>
         </ul>
       </nav>
+      <nav aria-label="Informações legais">
+        <p class="rodape-titulo">Legal</p>
+        <ul class="rodape-links" role="list">
+          <li><a href="privacidade.html">Política de Privacidade</a></li>
+          <li><a href="termos.html">Termos de Uso</a></li>
+        </ul>
+      </nav>
       <div>
         <p class="rodape-titulo">Contato</p>
         <p><a href="contato.html">Peça um orçamento</a></p>
       </div>
     </div>
-    <p class="container direitos">Tecnologia Gravitacional</p>
     <p class="container direitos">© 2026 GraVit Tech. Todos os direitos reservados.</p>
+    <div class="rodape-gigante" aria-hidden="true"><span>GRAVIT</span></div>
   </footer>
 
 </body>
