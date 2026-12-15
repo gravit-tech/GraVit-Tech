@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="gv" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#6366f1"/>
+      <stop offset="1" stop-color="#a5b4fc"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="#0f1226"/>
+  <!-- G: anel grosso com abertura no canto superior direito e barra no meio -->
+  <path d="M30.1 26A12.5 12.5 0 1 0 33 34H24" fill="none" stroke="url(#gv)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- G: anel fino interno tracejado, como no logo oficial -->
+  <path d="M25.7 29.2A7.4 7.4 0 1 0 23.7 40.4" fill="none" stroke="#fff" stroke-width="1" stroke-linecap="round" stroke-dasharray="6 2.2" opacity=".9"/>
+  <!-- V grosso com ponta de seta (crescimento) -->
+  <path d="M33 23l7.5 25L56 14" fill="none" stroke="url(#gv)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M49 12.5h8v8" fill="none" stroke="url(#gv)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- linhas finas e pontos de circuito -->
+  <path d="M49 47l8-14" fill="none" stroke="#c7d2fe" stroke-width="1.1" stroke-linecap="round"/>
+  <path d="M30 13.5l5 8" fill="none" stroke="#fff" stroke-width="1.1" stroke-linecap="round"/>
+  <g fill="#0f1226" stroke="#fff" stroke-width="1.1">
+    <circle cx="49" cy="47.5" r="1.7"/>
+    <circle cx="10.2" cy="34" r="1.7"/>
+    <circle cx="29" cy="12" r="1.7"/>
+  </g>
+</svg>
